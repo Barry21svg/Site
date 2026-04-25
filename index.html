@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英語道 — Ағылшын Жолы</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700;900&family=Noto+Sans+JP:wght@300;400&family=Shippori+Mincho:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --washi: #f5f0e8;
+  --washi2: #ede7d9;
+  --washi3: #e0d8c8;
+  --ink: #1a1410;
+  --ink2: #2d2520;
+  --ink3: #3d3530;
+  --sumi: #0a0806;
+  --vermilion: #c0392b;
+  --vermilion2: #e74c3c;
+  --gold: #b8860b;
+  --gold2: #d4a017;
+  --sage: #6b7c5a;
+  --muted: #7a6e62;
+  --faint: #9e948a;
+  --border: rgba(26,20,16,0.12);
+  --border2: rgba(26,20,16,0.22);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--washi);
+  color: var(--ink);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ===== WASHI TEXTURE ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23paper)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* ===== SUMI INK BRUSHSTROKES (SVG bg decorations) ===== */
+.ink-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 72px;
+  background: rgba(245,240,232,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.logo-kanji {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.logo-kanji span { color: var(--vermilion); }
+.logo-en {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--faint);
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+.nav-links a {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 2px;
+  transition: color 0.25s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0; right: 0;
+  height: 1px;
+  background: var(--vermilion);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px; height: 42px;
+  background: var(--vermilion);
+  color: #fff;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  border: none;
+  text-decoration: none;
+}
+.nav-seal:hover { background: var(--vermilion2); }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 100px 72px 60px;
+  gap: 60px;
+}
+
+/* Big kanji watermark */
+.hero-watermark {
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Shippori Mincho', serif;
+  font-size: 38vw;
+  font-weight: 900;
+  color: rgba(26,20,16,0.025);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  letter-spacing: -20px;
+}
+
+.hero-left { position: relative; }
+
+.hero-overtitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-line {
+  width: 40px; height: 1px;
+  background: var(--vermilion);
+}
+.hero-overtitle span {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.75rem;
+  color: var(--vermilion);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(3rem, 5vw, 4.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  color: var(--sumi);
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+.hero h1 .accent { color: var(--vermilion); }
+
+.hero-subtitle {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 2;
+  margin-top: 24px;
+  max-width: 400px;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 44px;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.btn-main {
+  background: var(--ink);
+  color: var(--washi);
+  border: none;
+  padding: 14px 36px;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background 0.25s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-main:hover { background: var(--vermilion); }
+
+.btn-sub {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--border2);
+  padding: 14px 36px;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s;
+}
+.btn-sub:hover { border-color: var(--vermilion); color: var(--vermilion); }
+
+/* Hero right — decorative panel */
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeUp 0.8s 0.35s ease both;
+}
+
+.stat-panel {
+  background: var(--washi2);
+  border: 1px solid var(--border);
+  padding: 28px 32px;
+  position: relative;
+}
+.stat-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--vermilion);
+}
+
+.stat-panel-inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.stat-num sub {
+  font-size: 0.9rem;
+  color: var(--vermilion);
+  vertical-align: baseline;
+}
+.stat-jp {
+  font-size: 0.7rem;
+  color: var(--faint);
+  letter-spacing: 2px;
+  margin-top: 4px;
+  font-family: 'Noto Serif JP', serif;
+}
+
+/* Cherry blossoms decorative */
+.sakura-row {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  opacity: 0.35;
+}
+.sakura { font-size: 1.2rem; }
+
+/* ===== SECTION DIVIDER ===== */
+.divider {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 72px;
+  margin: 20px 0;
+}
+.divider-line { flex: 1; height: 1px; background: var(--border2); }
+.divider-kanji {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.1rem;
+  color: var(--faint);
+  letter-spacing: 6px;
+}
+
+/* ===== FEATURES (SCROLL) ===== */
+.features {
+  position: relative; z-index: 1;
+  padding: 80px 72px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.section-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 60px;
+}
+
+.section-kanji-large {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 5rem;
+  font-weight: 900;
+  color: var(--washi3);
+  line-height: 1;
+  writing-mode: vertical-rl;
+  user-select: none;
+}
+
+.section-text-block {}
+.section-label {
+  font-size: 0.72rem;
+  letter-spacing: 4px;
+  color: var(--vermilion);
+  text-transform: uppercase;
+  font-family: 'Noto Serif JP', serif;
+  margin-bottom: 10px;
+}
+.section-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  color: var(--sumi);
+  line-height: 1.3;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border);
+}
+
+.feat-card {
+  background: var(--washi);
+  padding: 40px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+  cursor: default;
+}
+.feat-card::after {
+  content: attr(data-jp);
+  position: absolute;
+  bottom: -8px; right: 12px;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: rgba(26,20,16,0.04);
+  line-height: 1;
+  user-select: none;
+}
+.feat-card:hover { background: var(--washi2); }
+.feat-card:hover .feat-num { color: var(--vermilion); }
+
+.feat-num {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 0.72rem;
+  color: var(--faint);
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  transition: color 0.3s;
+}
+.feat-card h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--sumi);
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+.feat-card p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 2;
+}
+.feat-accent {
+  width: 24px; height: 2px;
+  background: var(--vermilion);
+  margin-bottom: 20px;
+  transition: width 0.3s;
+}
+.feat-card:hover .feat-accent { width: 48px; }
+
+/* ===== CHAT ===== */
+.chat-section {
+  position: relative; z-index: 1;
+  padding: 80px 72px;
+  background: var(--washi2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.chat-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.chat-box {
+  background: var(--washi);
+  border: 1px solid var(--border2);
+  overflow: hidden;
+}
+
+.chat-header {
+  background: var(--ink);
+  color: var(--washi);
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.chat-header-avatar {
+  width: 38px; height: 38px;
+  background: var(--vermilion);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+.chat-header-info h4 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  font-weight: 400;
+}
+.chat-header-info span {
+  font-size: 0.7rem;
+  color: rgba(245,240,232,0.5);
+  letter-spacing: 2px;
+}
+.chat-header-right {
+  margin-left: auto;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 0.75rem;
+  color: rgba(245,240,232,0.4);
+  letter-spacing: 3px;
+}
+
+.chat-messages {
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-height: 430px;
+  overflow-y: auto;
+}
+.chat-messages::-webkit-scrollbar { width: 3px; }
+.chat-messages::-webkit-scrollbar-thumb { background: var(--border2); }
+
+.msg { display: flex; gap: 14px; align-items: flex-start; }
+.msg.user { flex-direction: row-reverse; }
+
+.msg-av {
+  width: 34px; height: 34px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.msg.bot .msg-av {
+  background: var(--ink);
+  color: var(--washi);
+}
+.msg.user .msg-av {
+  background: var(--vermilion);
+  color: #fff;
+}
+
+.msg-bub {
+  max-width: 68%;
+  padding: 16px 20px;
+  font-size: 0.88rem;
+  line-height: 2;
+}
+.msg.bot .msg-bub {
+  background: var(--washi2);
+  border: 1px solid var(--border);
+  border-top-left-radius: 0;
+}
+.msg.user .msg-bub {
+  background: var(--ink);
+  color: var(--washi);
+  text-align: right;
+}
+
+.msg-bub .en { font-family: 'Noto Serif JP', serif; color: var(--vermilion); font-style: italic; }
+.msg-bub .kk { color: var(--faint); font-size: 0.82rem; }
+.msg-bub ul { list-style: none; margin-top: 10px; }
+.msg-bub ul li {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 10px;
+}
+.msg-bub ul li:last-child { border-bottom: none; }
+.msg-bub ul li strong { color: var(--sumi); font-weight: 400; font-family: 'Noto Serif JP', serif; min-width: 120px; }
+.msg-bub ul li span { color: var(--muted); font-size: 0.82rem; }
+
+.chat-input-row {
+  display: flex;
+  border-top: 1px solid var(--border);
+}
+.chat-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 16px 24px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.88rem;
+  color: var(--ink);
+  outline: none;
+}
+.chat-input::placeholder { color: var(--faint); letter-spacing: 1px; }
+.chat-send {
+  background: var(--ink);
+  border: none;
+  color: var(--washi);
+  padding: 0 28px;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.chat-send:hover { background: var(--vermilion); }
+
+/* ===== RANKS ===== */
+.ranks-section {
+  position: relative; z-index: 1;
+  padding: 80px 72px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.ranks-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+  background: var(--border);
+  margin-top: 52px;
+}
+
+.rank-card {
+  background: var(--washi);
+  padding: 28px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.25s;
+  position: relative;
+}
+.rank-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--vermilion);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.rank-card:hover, .rank-card.active { background: var(--washi2); }
+.rank-card:hover::after, .rank-card.active::after { transform: scaleX(1); }
+.rank-card.active .rank-lv { color: var(--vermilion); }
+
+.rank-lv {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: color 0.25s;
+}
+.rank-en { font-size: 0.7rem; color: var(--muted); letter-spacing: 1px; margin-top: 2px; }
+.rank-jp { font-size: 0.85rem; color: var(--faint); margin-top: 4px; font-family: 'Noto Serif JP', serif; }
+
+/* ===== TOPICS ===== */
+.topics-section {
+  position: relative; z-index: 1;
+  padding: 60px 72px 80px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.topics-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  background: var(--border);
+  margin-top: 48px;
+}
+.topic-item {
+  background: var(--washi);
+  padding: 18px 28px;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+.topic-item:hover { background: var(--washi2); color: var(--vermilion); }
+.topic-item .topic-jp {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1rem;
+  color: var(--faint);
+  transition: color 0.2s;
+}
+.topic-item:hover .topic-jp { color: var(--vermilion); }
+
+/* ===== PHILOSOPHY (QUOTE) ===== */
+.philosophy {
+  position: relative; z-index: 1;
+  padding: 80px 72px;
+  background: var(--ink);
+  color: var(--washi);
+  text-align: center;
+}
+.philosophy-jp {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 300;
+  line-height: 2;
+  letter-spacing: 12px;
+  color: rgba(245,240,232,0.85);
+  margin-bottom: 24px;
+}
+.philosophy-en {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.85rem;
+  color: rgba(245,240,232,0.4);
+  letter-spacing: 3px;
+}
+.philosophy-line {
+  width: 40px; height: 1px;
+  background: var(--vermilion);
+  margin: 24px auto;
+}
+
+/* ===== CTA ===== */
+.cta {
+  position: relative; z-index: 1;
+  padding: 100px 72px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.cta-left h2 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  color: var(--sumi);
+  line-height: 1.3;
+  margin-bottom: 24px;
+}
+.cta-left p { font-size: 0.88rem; color: var(--muted); line-height: 2; margin-bottom: 36px; }
+
+.cta-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cta-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+.cta-stat-row:first-child { border-top: 1px solid var(--border); }
+.cta-stat-icon { font-size: 1.2rem; width: 32px; text-align: center; }
+.cta-stat-label { font-size: 0.82rem; color: var(--muted); flex: 1; letter-spacing: 1px; }
+.cta-stat-val {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1rem;
+  color: var(--vermilion);
+  font-weight: 700;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  position: relative; z-index: 1;
+  background: var(--ink);
+  color: rgba(245,240,232,0.4);
+  padding: 36px 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  font-family: 'Noto Serif JP', serif;
+}
+.footer-logo {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: rgba(245,240,232,0.8);
+  letter-spacing: 4px;
+}
+.footer-logo span { color: var(--vermilion); }
+
+/* ===== TYPING ===== */
+.typing { display: flex; gap: 5px; align-items: center; padding: 2px 0; }
+.typing span {
+  width: 5px; height: 5px;
+  background: var(--ink);
+  border-radius: 50%;
+  animation: blink 1.2s infinite;
+  opacity: 0.4;
+}
+.typing span:nth-child(2) { animation-delay: 0.18s; }
+.typing span:nth-child(3) { animation-delay: 0.36s; }
+@keyframes blink {
+  40% { opacity: 1; transform: scaleY(1.5); }
+}
+
+/* ===== SAKURA FALL ===== */
+.sakura-petal {
+  position: fixed;
+  top: -20px;
+  font-size: 1rem;
+  pointer-events: none;
+  z-index: 0;
+  animation: fall linear infinite;
+  opacity: 0.25;
+  color: #e8a0a0;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+  .hero-right { display: none; }
+  .features, .ranks-section, .topics-section, .philosophy, .cta, footer { padding-left: 24px; padding-right: 24px; }
+  .features-grid, .ranks-grid { grid-template-columns: 1fr; }
+  .cta { grid-template-columns: 1fr; gap: 40px; }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sakura petals -->
+<div id="sakura"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-kanji">英語<span>道</span></div>
+    <div class="logo-en">The Way of English</div>
+  </div>
+  <div class="nav-links">
+    <a href="#features">学び方</a>
+    <a href="#chat">対話</a>
+    <a href="#ranks">段位</a>
+    <a href="#topics">題材</a>
+  </div>
+  <a href="#chat" class="nav-seal">始</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-watermark">英</div>
+
+  <div class="hero-left">
+    <div class="hero-overtitle">
+      <div class="hero-line"></div>
+      <span>ЖИ Ағылшын Сенсейі</span>
+    </div>
+    <h1>
+      Ағылшын тілін<br>
+      <span class="accent">терең</span> меңгер
+    </h1>
+    <p class="hero-subtitle">
+      Жапондық Дао философиясы сияқты —<br>
+      шыдамдылықпен, тереңдікпен, шынайылықпен.<br>
+      ЖИ-Сэнсейіңмен бірге жолды тап.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-main" onclick="document.getElementById('chat').scrollIntoView({behavior:'smooth'})">Оқуды бастау</button>
+      <button class="btn-sub" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Толығырақ</button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div style="text-align:right; margin-bottom: 12px;">
+      <div class="sakura-row">
+        <span class="sakura">🌸</span>
+        <span class="sakura">🌸</span>
+        <span class="sakura">🌸</span>
+      </div>
+    </div>
+    <div class="stat-panel">
+      <div class="stat-panel-inner">
+        <div class="stat">
+          <div class="stat-num">6<sub>段</sub></div>
+          <div class="stat-jp">деңгей · 段位</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">50<sub>+</sub></div>
+          <div class="stat-jp">тақырып · 題材</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">24<sub>h</sub></div>
+          <div class="stat-jp">қолжетімді · 常時</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 20px; padding: 20px 24px; background: var(--washi2); border: 1px solid var(--border);">
+      <div style="font-family:'Shippori Mincho',serif; font-size:1.4rem; color:var(--vermilion); letter-spacing:6px; text-align:center; line-height:2;">
+        継続は力なり
+      </div>
+      <div style="font-size:0.72rem; color:var(--faint); text-align:center; letter-spacing:2px; margin-top:6px;">
+        Табандылық — күш / Persistence is power
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-kanji">学 · 習 · 道</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-header">
+    <div class="section-kanji-large">学</div>
+    <div class="section-text-block">
+      <div class="section-label">学び方 · Оқу жолдары</div>
+      <div class="section-title">ЖИ-Сэнсей не үйретеді?</div>
+    </div>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card" data-jp="語">
+      <div class="feat-num">○一</div>
+      <div class="feat-accent"></div>
+      <h3>Сөздік қоры<br><span style="font-size:0.85rem;color:var(--faint);">語彙力</span></h3>
+      <p>Контекст арқылы сөздерді есте сақта. Сэнсей күн сайын жаңа лексика ұсынады — тақырыпқа, деңгейіңе сай.</p>
+    </div>
+    <div class="feat-card" data-jp="文">
+      <div class="feat-num">○二</div>
+      <div class="feat-accent"></div>
+      <h3>Грамматика<br><span style="font-size:0.85rem;color:var(--faint);">文法</span></h3>
+      <p>Жазғаныңды Сэнсей тексереді. Қате — ұят емес, сабақ. Дұрыс нұсқа мен түсіндірмені бірге аласың.</p>
+    </div>
+    <div class="feat-card" data-jp="話">
+      <div class="feat-num">○三</div>
+      <div class="feat-accent"></div>
+      <h3>Сұхбат<br><span style="font-size:0.85rem;color:var(--faint);">会話</span></h3>
+      <p>ЖИ-мен ағылшын тілінде тікелей сөйлес. Нақты жағдай — дүкен, қонақүй, жұмыс — Сэнсей рөл алады.</p>
+    </div>
+    <div class="feat-card" data-jp="音">
+      <div class="feat-num">○四</div>
+      <div class="feat-accent"></div>
+      <h3>Айтылым<br><span style="font-size:0.85rem;color:var(--faint);">発音</span></h3>
+      <p>Фонетикалық транскрипция арқылы дұрыс оқуды меңгер. Әр сөздің дыбысы — жолдың бөлігі.</p>
+    </div>
+    <div class="feat-card" data-jp="試">
+      <div class="feat-num">○五</div>
+      <div class="feat-accent"></div>
+      <h3>Тест & Бағалау<br><span style="font-size:0.85rem;color:var(--faint);">試験</span></h3>
+      <p>Деңгейіңді аныкта. A1-ден C2-ге дейінгі жол — IELTS, TOEFL, ежелден жаңаға дейін.</p>
+    </div>
+    <div class="feat-card" data-jp="心">
+      <div class="feat-num">○六</div>
+      <div class="feat-accent"></div>
+      <h3>Шыдамдылық<br><span style="font-size:0.85rem;color:var(--faint);">忍耐</span></h3>
+      <p>24/7 Сэнсей дайын. Жапон дао дәстүрі сияқты — асықпа, терең жаса, бірте-бірте шыр.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-kanji">対 · 話</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- CHAT -->
+<section class="chat-section" id="chat">
+  <div class="chat-wrap">
+    <div style="margin-bottom: 40px;">
+      <div class="section-label">対話 · Сэнсеймен сөйлесу</div>
+      <div class="section-title" style="font-family:'Shippori Mincho',serif;font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:700;color:var(--sumi);">ЖИ-Сэнсей чаты</div>
+    </div>
+    <div class="chat-box">
+      <div class="chat-header">
+        <div class="chat-header-avatar">先</div>
+        <div class="chat-header-info">
+          <h4>英語道 · ЖИ-Сэнсей</h4>
+          <span>ОНЛАЙН · 常時接続</span>
+        </div>
+        <div class="chat-header-right">英語道 一期一会</div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot">
+          <div class="msg-av">先</div>
+          <div class="msg-bub">
+            Иірастайсыз. 一期一会 — бір кездесу, бір өмір.<br><br>
+            Бүгін қай тақырыпта жаттығамыз? Сөздік, грамматика, немесе тікелей сұхбат?
+          </div>
+        </div>
+        <div class="msg user">
+          <div class="msg-av">生</div>
+          <div class="msg-bub">Саяхат тақырыбындағы негізгі сөздерді үйреткіш</div>
+        </div>
+        <div class="msg bot">
+          <div class="msg-av">先</div>
+          <div class="msg-bub">
+            旅行 · Саяхат сөздігі:<br><br>
+            <ul>
+              <li><strong>Passport</strong> <span>— паспорт · パスポート</span></li>
+              <li><strong>Boarding pass</strong> <span>— посадка талоны · 搭乗券</span></li>
+              <li><strong>Departure</strong> <span>— ұшып кету · 出発</span></li>
+              <li><strong>Arrival</strong> <span>— жету · 到着</span></li>
+              <li><strong>Customs</strong> <span>— кеден · 税関</span></li>
+            </ul>
+            <br>Осыларды сөйлемде қолданып кор. 継続は力なり.
+          </div>
+        </div>
+        <div class="msg user">
+          <div class="msg-av">生</div>
+          <div class="msg-bub">"Where is the departure gate?" — дұрыс па?</div>
+        </div>
+        <div class="msg bot">
+          <div class="msg-av">先</div>
+          <div class="msg-bub">
+            素晴らしい。 Өте дұрыс.<br><br>
+            <span class="en">"Where is the departure gate?"</span><br>
+            <span class="kk">«Ұшуға шығу есігі қайда?»</span><br><br>
+            Жапондық礼儀 · этикет сөйлемі:<br>
+            <span class="en">"Excuse me, could you tell me where the departure gate is?"</span><br>
+            <span class="kk">— сыпайы, ресми нұсқасы</span>
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" class="chat-input" id="userInput" placeholder="Сэнсейге сұрақ қой…" onkeydown="if(event.key==='Enter') sendMsg()">
+        <button class="chat-send" onclick="sendMsg()">送信</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RANKS -->
+<section class="ranks-section" id="ranks">
+  <div class="section-header">
+    <div class="section-kanji-large">段</div>
+    <div class="section-text-block">
+      <div class="section-label">段位 · Деңгей жүйесі</div>
+      <div class="section-title">Деңгейіңді таңда</div>
+    </div>
+  </div>
+  <div class="ranks-grid">
+    <div class="rank-card active" onclick="pickRank(this)">
+      <div class="rank-lv">A1</div>
+      <div class="rank-en">Beginner</div>
+      <div class="rank-jp">初心者</div>
+    </div>
+    <div class="rank-card" onclick="pickRank(this)">
+      <div class="rank-lv">A2</div>
+      <div class="rank-en">Elementary</div>
+      <div class="rank-jp">初級</div>
+    </div>
+    <div class="rank-card" onclick="pickRank(this)">
+      <div class="rank-lv">B1</div>
+      <div class="rank-en">Intermediate</div>
+      <div class="rank-jp">中級</div>
+    </div>
+    <div class="rank-card" onclick="pickRank(this)">
+      <div class="rank-lv">B2</div>
+      <div class="rank-en">Upper-Intermediate</div>
+      <div class="rank-jp">上級</div>
+    </div>
+    <div class="rank-card" onclick="pickRank(this)">
+      <div class="rank-lv">C1</div>
+      <div class="rank-en">Advanced</div>
+      <div class="rank-jp">準上級</div>
+    </div>
+    <div class="rank-card" onclick="pickRank(this)">
+      <div class="rank-lv">C2</div>
+      <div class="rank-en">Mastery</div>
+      <div class="rank-jp">極意</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section class="topics-section" id="topics">
+  <div class="section-label" style="margin-bottom:10px;">題材 · Тақырыптар</div>
+  <div class="section-title" style="font-family:'Shippori Mincho',serif;font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:700;color:var(--sumi);">Не үйренгің келеді?</div>
+  <div class="topics-grid">
+    <div class="topic-item" onclick="setTopic('Саяхат · 旅行')">
+      <span class="topic-jp">旅行</span> Саяхат
+    </div>
+    <div class="topic-item" onclick="setTopic('Тамақтану · 食事')">
+      <span class="topic-jp">食事</span> Тамақтану
+    </div>
+    <div class="topic-item" onclick="setTopic('Жұмыс · 仕事')">
+      <span class="topic-jp">仕事</span> Жұмыс
+    </div>
+    <div class="topic-item" onclick="setTopic('Дәрігер · 医療')">
+      <span class="topic-jp">医療</span> Дәрігер
+    </div>
+    <div class="topic-item" onclick="setTopic('Технология · 技術')">
+      <span class="topic-jp">技術</span> Технология
+    </div>
+    <div class="topic-item" onclick="setTopic('Табиғат · 自然')">
+      <span class="topic-jp">自然</span> Табиғат
+    </div>
+    <div class="topic-item" onclick="setTopic('Бизнес · 商業')">
+      <span class="topic-jp">商業</span> Бизнес
+    </div>
+    <div class="topic-item" onclick="setTopic('Спорт · 運動')">
+      <span class="topic-jp">運動</span> Спорт
+    </div>
+    <div class="topic-item" onclick="setTopic('Мәдениет · 文化')">
+      <span class="topic-jp">文化</span> Мәдениет
+    </div>
+    <div class="topic-item" onclick="setTopic('Отбасы · 家族')">
+      <span class="topic-jp">家族</span> Отбасы
+    </div>
+    <div class="topic-item" onclick="setTopic('Музыка · 音楽')">
+      <span class="topic-jp">音楽</span> Музыка
+    </div>
+    <div class="topic-item" onclick="setTopic('Ғылым · 科学')">
+      <span class="topic-jp">科学</span> Ғылым
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy">
+  <div class="philosophy-jp">一日一生</div>
+  <div class="philosophy-line"></div>
+  <div class="philosophy-en">Ichijitsu Isshō · Бір күн — бір өмір · One day, one lifetime</div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-left">
+    <h2>Бүгін бір қадам жаса.</h2>
+    <p>Жапондықтар айтады: 千里の道も一歩から —<br>Мың лиқалық жол бір қадамнан басталады.<br>ЖИ-Сэнсейіңмен ағылшын жолын бастайық.</p>
+    <button class="btn-main" onclick="document.getElementById('chat').scrollIntoView({behavior:'smooth'})">Чатты ашу</button>
+  </div>
+  <div class="cta-right">
+    <div class="cta-stat-row">
+      <span class="cta-stat-icon">⛩</span>
+      <span class="cta-stat-label">Тіркелу керек пе?</span>
+      <span class="cta-stat-val">Жоқ · 不要</span>
+    </div>
+    <div class="cta-stat-row">
+      <span class="cta-stat-icon">🌸</span>
+      <span class="cta-stat-label">Бағасы</span>
+      <span class="cta-stat-val">Тегін · 無料</span>
+    </div>
+    <div class="cta-stat-row">
+      <span class="cta-stat-icon">🎋</span>
+      <span class="cta-stat-label">Деңгейлер</span>
+      <span class="cta-stat-val">A1 – C2</span>
+    </div>
+    <div class="cta-stat-row">
+      <span class="cta-stat-icon">🌙</span>
+      <span class="cta-stat-label">Қолжетімдік</span>
+      <span class="cta-stat-val">24 / 7</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">英語<span>道</span> · EnglishBot</div>
+  <div>一期一会 · Бір кездесу, бір өмір</div>
+  <div>© 2025 · АЭБУ · ZhI 22051</div>
+</footer>
+
+<script>
+// Sakura petals
+const petals = ['🌸','🌸','🌸','✿','🌺'];
+const cont = document.getElementById('sakura');
+for (let i = 0; i < 8; i++) {
+  const p = document.createElement('div');
+  p.className = 'sakura-petal';
+  p.textContent = petals[i % petals.length];
+  p.style.left = (Math.random() * 100) + 'vw';
+  p.style.animationDuration = (12 + Math.random() * 14) + 's';
+  p.style.animationDelay = (-Math.random() * 20) + 's';
+  p.style.fontSize = (0.7 + Math.random() * 0.8) + 'rem';
+  cont.appendChild(p);
+}
+
+// Bot replies
+const replies = [
+  (t) => `素晴らしい！ Өте дұрыс.<br><br>Сенің жауабыңда грамматика дұрыс қолданылған. Сыпайы нұсқасы: <span class="en">"I would like to..."</span> <span class="kk">— өте ресми, жапондық礼儀 сияқты.</span>`,
+  (t) => `良い質問ですね。 Жақсы сұрақ.<br><br>Бұл сөйлемде <span class="en">Present Perfect</span> қолдануға болады: <span class="en">"I have already..."</span> <span class="kk">— «мен бұрын...»</span>. Жалғастыр.`,
+  (t) => `正解です。 Дұрыс.<br><br>Ағылшын тілінде礼儀 (ізеттілік) маңызды. <span class="en">"Could you please..."</span> — өтінішті жұмсарту үшін. <span class="kk">Жапондықтар сияқты — нәзік, сыпайы.</span>`,
+  (t) => `継続は力なり. Табандылық — күш.<br><br>Сенің прогрессің байқалады. <span class="en">Practice makes perfect</span> — <span class="kk">жаттығу шеберлікке апарады.</span> Тағы бір мысал жаза аласың?`,
+];
+let rIdx = 0;
+
+function sendMsg() {
+  const inp = document.getElementById('userInput');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  const box = document.getElementById('chatMessages');
+
+  const uDiv = document.createElement('div');
+  uDiv.className = 'msg user';
+  uDiv.innerHTML = `<div class="msg-av">生</div><div class="msg-bub">${text}</div>`;
+  box.appendChild(uDiv);
+
+  const typing = document.createElement('div');
+  typing.className = 'msg bot';
+  typing.innerHTML = `<div class="msg-av">先</div><div class="msg-bub"><div class="typing"><span></span><span></span><span></span></div></div>`;
+  box.appendChild(typing);
+  box.scrollTop = box.scrollHeight;
+
+  setTimeout(() => {
+    typing.remove();
+    const reply = replies[rIdx % replies.length](text);
+    rIdx++;
+    const bDiv = document.createElement('div');
+    bDiv.className = 'msg bot';
+    bDiv.innerHTML = `<div class="msg-av">先</div><div class="msg-bub">${reply}</div>`;
+    box.appendChild(bDiv);
+    box.scrollTop = box.scrollHeight;
+  }, 1400);
+  box.scrollTop = box.scrollHeight;
+}
+
+function pickRank(el) {
+  document.querySelectorAll('.rank-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function setTopic(topic) {
+  document.getElementById('userInput').value = `"${topic}" тақырыбындағы маңызды ағылшын сөздерін үйрет`;
+  document.getElementById('chat').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
